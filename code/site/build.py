@@ -45,7 +45,7 @@ us_scripts = f'{data_tag(U)}\n{CHART}\n<script src="assets/charts.js"></script>\
 IN = json.load(open(DER_IN / "dash.json"))
 in_body = open(SITE_SRC / "india_body.html").read()
 in_body = in_body.replace("<h1>India Space Demand Signals</h1>", "<h1>India</h1>")
-in_body = re.sub(r"<footer>.*?</footer>", "<footer>Dr Arjuna Sathiaseelan · Space Economy Initiative, Centre for India and Global Business, Cambridge Judge Business School · Data pulled on 5 Nov 2026</footer>", in_body, flags=re.S)
+in_body = re.sub(r"<footer>.*?</footer>", "<footer>Arjuna Sathiaseelan · Space Economy Initiative, Cambridge Judge Business School</footer>", in_body, flags=re.S)
 in_js = open(SITE_SRC / "india_script.js").read()
 in_js = in_js.replace(".concat([['Millennium Post: Financing India\\'s space future','https://www.millenniumpost.in/opinion/financing-indias-space-future-674267']])", "")
 assert "millenniumpost" not in in_js
@@ -66,7 +66,7 @@ O = dict(in_annual=in_annual, us_annual=us_annual,
          in_r2=round(IN["stats"]["monthly_PAI_ols"]["R2_launches_only"] * 100),
          ipo_c=f'{math.floor(abs(ipo["b_c01"])*10+0.5)/10:.1f}', ipo_t=f'{ipo["b_t01"]:.2f}'.replace("-", "−"))
 O["idx"] = json.load(open(ROOT / "data/derived/index/index_page.json"))
-O["pulled"] = "5–6 Nov 2026"
+O["pulled"] = "10 Dec 2026"
 O["var"] = json.load(open(ROOT / "data/derived/var/var_results.json"))
 ov_scripts = f'{data_tag(O)}\n{CHART}\n<script src="assets/charts.js"></script>\n<script>\n{open(SITE_SRC / "overview_script.js").read()}\n</script>'
 

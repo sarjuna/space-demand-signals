@@ -2,7 +2,7 @@ import re, pandas as pd, numpy as np
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paths import *
 D = str(RAW_US) + "/"
-IDX = pd.period_range("2016-01", "2026-10", freq="M")
+IDX = pd.period_range("2016-01", "2026-11", freq="M")
 
 def P(s):
     return pd.Period(s, "M")
@@ -105,7 +105,7 @@ def sec():
     return pd.DataFrame(rows, columns=["year", "leo10k", "spaceecon"]).astype(int).set_index("year")
 
 FAA_OPS = {int(y): int(n) for y, n in (l.strip().split("|") for l in open(D + "faa_licensed_operations_us.txt") if re.match(r"^\d{4}\|", l))}
-assert FAA_OPS == {2015: 14, 2016: 17, 2017: 22, 2018: 35, 2019: 32, 2020: 33, 2021: 64, 2022: 74, 2023: 113, 2024: 148}
+assert FAA_OPS == {2015: 14, 2016: 17, 2017: 22, 2018: 35, 2019: 32, 2020: 33, 2021: 64, 2022: 74, 2023: 113, 2024: 148, 2025: 204}
 
 def wiki():
     """Monthly en.wikipedia user views per million total views. Months before a title first reaches 1,000 views
@@ -124,6 +124,6 @@ def wiki():
 def contracts():
     """Federal contract obligations to 25 commercial space firms, US$m by fiscal year (USAspending)."""
     rows = [l.rstrip("\n").split("|") for l in open(D + "usaspending_contracts_us.txt") if not l.startswith("#") and "|" in l]
-    df = pd.DataFrame(rows, columns=["firm", "agency"] + [f"FY{y}" for y in range(2016, 2027)])
+    df = pd.DataFrame(rows, columns=["firm", "agency"] + [f"FY{y}" for y in range(2016, 2028)])
     for c in df.columns[2:]: df[c] = df[c].astype(int)
     return df

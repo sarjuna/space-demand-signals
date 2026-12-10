@@ -1,10 +1,10 @@
 """Vector autoregressions (VAR) for the lead-lag questions, India and US.
 
 Models (monthly; attention indices differenced because their levels trend, as on the dashboards):
-  US-1  [dNAI, basket excess return]       2021-09..2026-10, exogenous: flagship, Starship-flight and SpaceX-IPO month dummies
-  IN-1  [dCAI, basket excess return]       2020-10..2026-10, exogenous: flagship month dummy
-  US-2  [dNAI, dlog(1+launches)]           2016-02..2026-10, exogenous: flagship dummy
-  IN-2  [dPAI, launches]                   2016-02..2026-10, exogenous: flagship dummy
+  US-1  [dNAI, basket excess return]       2021-09..2026-11, exogenous: flagship, Starship-flight and SpaceX-IPO month dummies
+  IN-1  [dCAI, basket excess return]       2020-10..2026-11, exogenous: flagship month dummy
+  US-2  [dNAI, dlog(1+launches)]           2016-02..2026-11, exogenous: flagship dummy
+  IN-2  [dPAI, launches]                   2016-02..2026-11, exogenous: flagship dummy
 For each: ADF on every series, lag order by AIC (max 6; BIC and a fixed 3 lags as robustness), stability,
 Portmanteau whiteness test, Granger (F) both directions, orthogonalised cumulative impulse responses (12 months,
 95% asymptotic bands; the shocked series is ordered second, so responses show leads only), and FEVD at 6 months.
@@ -24,17 +24,17 @@ i = pd.read_csv(CSV / "india/india_monthly.csv", index_col="month")
 
 SPECS = [
  dict(id="US-1", country="us", q="attention_prices", a="dNAI", b="ret", a_lab="NewSpace attention (change)", b_lab="NewSpace stocks vs S&P 500 (monthly excess return)",
-      df=pd.DataFrame({"dNAI": u.NAI.diff(), "ret": u.basket_excess_logret * 100}).loc["2021-09":"2026-10"],
-      ex=u[["d_flagship_month", "d_starship_flight_month", "d_spacex_ipo_month"]].loc["2021-09":"2026-10"], b_unit="% return"),
+      df=pd.DataFrame({"dNAI": u.NAI.diff(), "ret": u.basket_excess_logret * 100}).loc["2021-09":"2026-11"],
+      ex=u[["d_flagship_month", "d_starship_flight_month", "d_spacex_ipo_month"]].loc["2021-09":"2026-11"], b_unit="% return"),
  dict(id="IN-1", country="india", q="attention_prices", a="dCAI", b="ret", a_lab="NewSpace attention (change)", b_lab="Listed space suppliers vs Nifty 50 (monthly excess return)",
-      df=pd.DataFrame({"dCAI": i.CAI.diff(), "ret": i.basket_excess_logret * 100}).loc["2020-10":"2026-10"],
-      ex=i[["d_flagship_month"]].loc["2020-10":"2026-10"], b_unit="% return"),
+      df=pd.DataFrame({"dCAI": i.CAI.diff(), "ret": i.basket_excess_logret * 100}).loc["2020-10":"2026-11"],
+      ex=i[["d_flagship_month"]].loc["2020-10":"2026-11"], b_unit="% return"),
  dict(id="US-2", country="us", q="attention_buildout", a="dNAI", b="dlaunch", a_lab="NewSpace attention (change)", b_lab="Orbital launches (monthly change, log)",
-      df=pd.DataFrame({"dNAI": u.NAI.diff(), "dlaunch": np.log1p(u.launches).diff()}).loc["2016-02":"2026-10"],
-      ex=u[["d_flagship_month"]].loc["2016-02":"2026-10"], b_unit="log launches"),
+      df=pd.DataFrame({"dNAI": u.NAI.diff(), "dlaunch": np.log1p(u.launches).diff()}).loc["2016-02":"2026-11"],
+      ex=u[["d_flagship_month"]].loc["2016-02":"2026-11"], b_unit="log launches"),
  dict(id="IN-2", country="india", q="attention_buildout", a="dPAI", b="launch", a_lab="Public space attention (change)", b_lab="Orbital launches per month",
-      df=pd.DataFrame({"dPAI": i.PAI.diff(), "launch": i.launches.astype(float)}).loc["2016-02":"2026-10"],
-      ex=i[["d_flagship_month"]].loc["2016-02":"2026-10"], b_unit="launches"),
+      df=pd.DataFrame({"dPAI": i.PAI.diff(), "launch": i.launches.astype(float)}).loc["2016-02":"2026-11"],
+      ex=i[["d_flagship_month"]].loc["2016-02":"2026-11"], b_unit="launches"),
 ]
 
 def r(x, d=3): return None if x is None or (isinstance(x, float) and np.isnan(x)) else round(float(x), d)

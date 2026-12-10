@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 export PYTHONWARNINGS=ignore
+echo "Markets: returns and event studies"; python3 code/markets/build_markets.py > /dev/null
 echo "India: analysis";            python3 code/india/analyse.py > /dev/null
 echo "India: parliament";          python3 code/india/parl.py > /dev/null
 echo "India: page data";           python3 code/india/make_dash.py

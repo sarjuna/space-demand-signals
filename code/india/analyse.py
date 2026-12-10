@@ -5,7 +5,7 @@ import statsmodels.api as sm
 from load import *
 
 w, t, L, P, B = wiki(), trends(), launches(), payloads(), basket()
-IDX = pd.period_range("2016-01", "2026-10", freq="M")
+IDX = pd.period_range("2016-01", "2026-11", freq="M")
 tot = w["__TOTAL_ENWIKI_USER"]
 wn = w.drop(columns="__TOTAL_ENWIKI_USER").div(tot, axis=0) * 1e6   # views per million en-wiki views
 
@@ -63,11 +63,11 @@ res["monthly_PAI_ols"]["R2_launches_only"] = round(ols_l.rsquared, 3)
 isro = wn["ISRO_all"]
 pre = isro[(isro.index >= pd.Period("2022-07", "M")) & (isro.index <= pd.Period("2023-06", "M"))].median()
 post = isro[(isro.index >= pd.Period("2024-08", "M")) & (isro.index <= pd.Period("2025-07", "M"))].median()
-post2 = isro[(isro.index >= pd.Period("2025-11", "M")) & (isro.index <= pd.Period("2026-10", "M"))].median()
+post2 = isro[(isro.index >= pd.Period("2025-12", "M")) & (isro.index <= pd.Period("2026-11", "M"))].median()
 gt = t["ISRO"]
 res["ratchet"] = dict(wiki_isro_pre=round(pre, 3), wiki_isro_post13_24=round(post, 3), wiki_isro_last12=round(post2, 3),
                       gt_isro_pre=float(gt["2022-07":"2023-06"].median()), gt_isro_post13_24=float(gt["2024-08":"2025-07"].median()),
-                      gt_isro_last12=float(gt["2025-11":"2026-10"].median()))
+                      gt_isro_last12=float(gt["2025-12":"2026-11"].median()))
 
 # B lead-lag: commercial attention vs investor (basket excess return)
 d = pd.DataFrame({"dCAI": CAI.diff(), "CAI": CAI, "exc": B.excess.reindex(CAI.index)}).dropna()

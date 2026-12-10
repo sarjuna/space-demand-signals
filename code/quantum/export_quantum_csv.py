@@ -16,7 +16,7 @@ def ser_file(name):
 T = ser_file("google_trends_quantum.txt").add_prefix("trends_")
 W = ser_file("wikipedia_pageviews_quantum.txt").add_prefix("wiki_views_")
 hn = [l for l in open(RAW_Q / "hackernews_quantum.txt") if not l.startswith("#")][0].strip().split("|")
-H = pd.Series(hn[1].split(","), index=[str(p) for p in pd.period_range(hn[0][:4] + "-" + hn[0][4:], periods=130, freq="M")], name="hn_quantum_stories")
+H = pd.Series(hn[1].split(","), index=[str(p) for p in pd.period_range(hn[0][:4] + "-" + hn[0][4:], periods=131, freq="M")], name="hn_quantum_stories")
 M = pd.concat([T, W, H], axis=1); M.index.name = "month"
 M["field_attention_index"] = pd.Series(Q["FAI"]); M["firm_attention_index"] = pd.Series(Q["FIRM"])
 M.to_csv(OUT / "quantum_monthly.csv")
@@ -31,6 +31,6 @@ pd.DataFrame(rows, columns=["period_end", "firm", "revenue_usd", "source"]).to_c
 rows = [l.strip().split("|") for l in open(RAW_Q / "sec_edgar_quantum.txt") if re.match(r"^\d{4}\|", l)]
 pd.DataFrame(rows, columns=["year", "quantum_computing_10k_hits", "quantum_computing_all_forms_hits"]).to_csv(OUT / "quantum_sec_edgar.csv", index=False)
 rows = [l.strip().split("|") for l in open(RAW_Q / "usaspending_contracts_quantum.txt") if not l.startswith("#") and "|" in l]
-c = pd.DataFrame(rows, columns=["firm", "agency"] + [f"FY{y}" for y in range(2016, 2027)]).melt(id_vars=["firm", "agency"], var_name="fiscal_year", value_name="obligations_usd_m")
+c = pd.DataFrame(rows, columns=["firm", "agency"] + [f"FY{y}" for y in range(2016, 2028)]).melt(id_vars=["firm", "agency"], var_name="fiscal_year", value_name="obligations_usd_m")
 c["fiscal_year"] = c.fiscal_year.str[2:]; c.to_csv(OUT / "quantum_federal_contracts.csv", index=False)
 print("quantum CSVs:", sorted(p.name for p in OUT.glob("*.csv")))

@@ -50,6 +50,6 @@ def basket():
     # Yahoo label is IST-midnight shown in UTC -> actual month = label + 1
     df["month"] = [pd.Period(f"{x[:4]}-{x[4:]}", "M") + 1 for x in df.lab]
     df = df.set_index("month")[["n", "rb", "rn"]].apply(pd.to_numeric, errors="coerce")
-    df = df[df.index <= pd.Period("2026-10", "M")]   # drop partial Nov-2026
+    df = df[df.index <= pd.Period("2026-11", "M")]
     df["excess"] = df.rb - df.rn
     return df

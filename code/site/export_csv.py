@@ -121,7 +121,6 @@ save(pd.DataFrame(g, columns=["date", "tone"]), "india_gdelt_tone_daily.csv", in
 _mk = [l.split() for l in open(RAW_IN / "markets_monthly_india.txt") if re.match(r"^\d{6} ", l)]
 _mk = pd.DataFrame(_mk, columns=["label", "basket_members", "basket_logret", "nifty50_logret"])
 _mk.insert(0, "month", [str(pd.Period(x[:4] + "-" + x[4:], "M") + 1) for x in _mk.label])   # Yahoo label = actual month - 1
-_mk["note"] = ["partial month (1-3 Nov 2026), not used in analysis" if m == "2026-11" else "" for m in _mk.month]
 save(_mk.drop(columns="label"), "india_markets_monthly.csv", index=False)
 from load_us import launches as _ul, payloads as _up, FAA_OPS as _faa
 ul = _ul(); ul.index = [str(p) for p in ul.index]; ul.index.name = "month"
@@ -155,3 +154,12 @@ ev5 = pd.DataFrame(rb, columns=["event", "car_0_1_pct", "t_0_1", "car_0_5_pct", 
 save(ev5, "india_events_robustness_5firm.csv", index=False)
 
 for n, s in written: print(f"{n:40s} {s}")
+
+# daily share prices behind every market series and event study
+_px, _t = [], None
+for l in open(ROOT / "data" / "raw" / "shared" / "yahoo_daily_prices.txt"):
+    l = l.rstrip("\n")
+    if not l or l.startswith("#"): continue
+    if l.startswith("@@"): _t = l[2:].split("|")[0]; continue
+    d, a, c = l.split("|"); _px.append((_t, d, a, c))
+pd.DataFrame(_px, columns=["ticker", "date", "adjusted_close", "close"]).to_csv(CSV / "shared" / "yahoo_daily_prices.csv", index=False)

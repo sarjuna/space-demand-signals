@@ -48,14 +48,14 @@ ann = ann.join(PLy)
 a10 = ann.loc[2016:2025]
 r1, p1 = stats.spearmanr(a10.PAI, a10.launches); r2, p2 = stats.spearmanr(a10.NAI, a10.launches)
 res["annual_spearman"] = dict(PAI=dict(rho=round(r1, 3), p=round(p1, 3)), NAI=dict(rho=round(r2, 3), p=round(p2, 3)), n=len(a10))
-res["launch_growth"] = dict(y2016=int(ann.launches[2016]), y2025=int(ann.launches[2025]), y2026_to_oct=int(ann.launches[2026]),
+res["launch_growth"] = dict(y2016=int(ann.launches[2016]), y2025=int(ann.launches[2025]), y2026_to_nov=int(ann.launches[2026]),
                             spacex_share_2025=round(ann.spacex[2025] / ann.launches[2025], 3))
 
 # flagship months (crewed / lunar national missions) and NewSpace spectacle months
 flag = pd.Series(0, index=IDX)
 for m in ["2020-05", "2020-06", "2022-11", "2026-04"]: flag[P(m)] = 1
 star = pd.Series(0, index=IDX)
-for m in ["2023-04", "2023-11", "2024-03", "2024-06", "2024-10", "2024-11", "2025-01", "2025-03", "2025-05", "2025-08", "2025-10", "2026-05", "2026-07", "2026-09"]: star[P(m)] = 1
+for m in ["2023-04", "2023-11", "2024-03", "2024-06", "2024-10", "2024-11", "2025-01", "2025-03", "2025-05", "2025-08", "2025-10", "2026-05", "2026-07", "2026-09", "2026-11"]: star[P(m)] = 1
 ipo = pd.Series(0, index=IDX); ipo[P("2026-06")] = 1
 
 def ols(y, X):
@@ -93,7 +93,7 @@ rs, ps = stats.pearsonr(d.sent, d.exc); res["contemp_sent_exc"] = [round(rs, 3),
 # ---------- sentiment (HN VADER) ----------
 hs = hu.reindex(IDX)
 res["hn_us_total"] = int(hu.n.sum()); res["hn_in_total"] = int(hi.n.sum())
-s_pre = hs.loc["2016-01":"2019-12"]; s_post = hs.loc["2023-01":"2026-10"]
+s_pre = hs.loc["2016-01":"2019-12"]; s_post = hs.loc["2023-01":"2026-11"]
 wm = lambda x: float(np.average(x["mean"].dropna(), weights=x.dropna(subset=["mean"]).n))
 res["hn_sent_era"] = dict(pre_2016_19=round(wm(s_pre), 4), post_2023_26=round(wm(s_post), 4),
                           neg_pre=round(float(np.average(s_pre.neg, weights=s_pre.n)), 4), neg_post=round(float(np.average(s_post.neg, weights=s_post.n)), 4))

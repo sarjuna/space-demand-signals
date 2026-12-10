@@ -43,7 +43,7 @@ for path in sorted(glob.glob(str(ROOT / "data/raw/*/*.txt"))):
     miss = 0
     for ln, l in enumerate(open(path), 1):
         l = l.rstrip("\n")
-        if not l.strip() or l.startswith("#"): continue
+        if not l.strip() or l.startswith("#") or l.startswith("@@"): continue
         if name in RULES:
             sep, skip, series = RULES[name]
             parts = l.split(sep); vals = parts[skip].split(",") if series else parts[skip:]

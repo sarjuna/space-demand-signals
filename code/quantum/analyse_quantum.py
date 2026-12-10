@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paths import *
 
 RAW_Q = ROOT / "data/raw/quantum"; DER_Q = ROOT / "data/derived/quantum"; DER_Q.mkdir(parents=True, exist_ok=True)
-IDX = pd.period_range("2016-01", "2026-10", freq="M")
+IDX = pd.period_range("2016-01", "2026-11", freq="M")
 P = lambda s: pd.Period(s[:4] + "-" + s[4:6], "M")
 
 def series_file(path, skip_total=False):
@@ -27,9 +27,9 @@ WV = series_file(RAW_Q / "wikipedia_pageviews_quantum.txt")
 TOT = series_file(RAW_US / "wikipedia_pageviews_us.txt")["TOTAL"]
 W = WV.div(TOT, axis=0) * 1e6                      # views per million en.wikipedia user views
 hn_line = [l for l in open(RAW_Q / "hackernews_quantum.txt") if not l.startswith("#")][0].strip().split("|")
-HN = pd.Series([int(x) for x in hn_line[1].split(",")], index=pd.period_range(P(hn_line[0]), periods=130, freq="M"))
+HN = pd.Series([int(x) for x in hn_line[1].split(",")], index=pd.period_range(P(hn_line[0]), periods=131, freq="M"))
 for s in (T, W): assert s.index.min() >= IDX[0] and s.index.max() == IDX[-1]
-assert len(HN) == 130 and HN.index[-1] == IDX[-1]
+assert len(HN) == 131 and HN.index[-1] == IDX[-1]
 
 def zlog(s):
     s = np.log1p(s.dropna()); return (s - s.mean()) / s.std()
@@ -82,7 +82,7 @@ res["rev_total_m"] = {str(k): round(v, 2) for k, v in tot.items()}
 res["rev_by_firm_m"] = {f: {str(k): round(v / 1e6, 2) for k, v in R[f].dropna().items()} for f in R.columns}
 # federal contracts
 crow = [l.strip().split("|") for l in open(RAW_Q / "usaspending_contracts_quantum.txt") if not l.startswith("#") and "|" in l]
-C = pd.DataFrame(crow, columns=["firm", "agency"] + [f"FY{y}" for y in range(2016, 2027)])
+C = pd.DataFrame(crow, columns=["firm", "agency"] + [f"FY{y}" for y in range(2016, 2028)])
 for c in C.columns[2:]: C[c] = C[c].astype(float)
 CA = C[C.agency == "All"].set_index("firm").drop(columns="agency")
 fed = CA.sum()
@@ -102,7 +102,7 @@ res["q2_sec10k"] = dict(rho=round(r6, 3), p=round(p6, 4), n=len(yrs))
 ry = R.groupby(R.index.year).sum(min_count=1)
 res["q3_rev_share_ionq"] = {int(y): round(100 * ry.loc[y, "IonQ"] / ry.loc[y].sum(), 1) for y in range(2022, 2026)}
 res["q3_rev_annual_m"] = {int(y): {f: round(ry.loc[y, f] / 1e6, 2) for f in R.columns} for y in range(2022, 2026)}
-fv = WV[["IonQ", "Rigetti_Computing", "D-Wave_Systems"]].loc["2022-01":"2026-10"]
+fv = WV[["IonQ", "Rigetti_Computing", "D-Wave_Systems"]].loc["2022-01":"2026-11"]
 fy = fv.groupby(fv.index.year).sum()
 res["q3_wiki_share"] = {int(y): {c.split("_")[0]: round(100 * fy.loc[y, c] / fy.loc[y].sum(), 1) for c in fy.columns} for y in fy.index}
 fs = res["fed_by_firm_total_m"]; ft = sum(fs.values())
@@ -113,7 +113,7 @@ mk = pd.DataFrame([l.split() for l in open(RAW_Q / "markets_quantum.txt") if re.
                   columns=["m", "n", "b", "b4", "sp", "qt"]).set_index("m")
 mk.index = [pd.Period(x, "M") for x in mk.index]; mk = mk.astype(float)
 mk["exc"] = mk.b - mk.sp
-d = pd.DataFrame({"dF": FAI.diff(), "dFirm": FIRM.diff(), "exc": mk.exc}).loc["2021-11":"2026-10"].dropna()
+d = pd.DataFrame({"dF": FAI.diff(), "dFirm": FIRM.diff(), "exc": mk.exc}).loc["2021-11":"2026-11"].dropna()
 def granger(y, x, lags=(1, 3, 6)):
     g = grangercausalitytests(pd.concat([y, x], axis=1).dropna(), maxlag=max(lags))
     return {int(l): round(float(g[l][0]["ssr_ftest"][1]), 3) for l in lags}

@@ -67,13 +67,13 @@ onTheme(drawIdx);
 
 
 // citation
-document.getElementById('cite-text').innerHTML=`Sathiaseelan, A. (2026). <i>Space Demand Signals: Space Signals Index for India and the United States</i> [Dashboard and dataset]. Space Economy Initiative, Centre for India and Global Business, Cambridge Judge Business School, University of Cambridge. https://sarjuna.github.io/space-demand-signals/`;
+document.getElementById('cite-text').innerHTML=`Sathiaseelan, A. (2026). <i>Space Demand Signals: Space Signals Index for India and the United States</i> [Dashboard and dataset]. Space Economy Initiative, Centre for India and Global Business, Cambridge Judge Business School, University of Cambridge. https://www.sarjuna.org/space-demand-signals/`;
 document.getElementById('cite-bib').textContent=`@misc{sathiaseelan2026sds,
   author       = {Sathiaseelan, Arjuna},
   title        = {Space Demand Signals: Space Signals Index for India and the United States},
   year         = {2026},
   howpublished = {Dashboard and dataset, Space Economy Initiative, Centre for India and Global Business, Cambridge Judge Business School, University of Cambridge},
-  url          = {https://sarjuna.github.io/space-demand-signals/},
+  url          = {https://www.sarjuna.org/space-demand-signals/},
   note         = {Index to ${qlab(L.us.quarter)}}
 }`;
 document.getElementById('foot').textContent=`Dr Arjuna Sathiaseelan · Space Economy Initiative, Centre for India and Global Business, Cambridge Judge Business School · Data pulled on ${O.pulled} · Index reported by quarter`;

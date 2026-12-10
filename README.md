@@ -1,18 +1,19 @@
 # Space Demand Signals
 
-Data and code for the Space Demand Signals dashboards: India, the United States, global ITU satellite filings, and quantum computing as a comparison case.
+Website and code for the Space Demand Signals dashboards: India, the United States, global ITU satellite filings, and quantum computing as a comparison case.
 
-Website: https://sarjuna.github.io/space-demand-signals/
+Website: https://www.sarjuna.org/space-demand-signals/
+
+Data to 9 December 2026. Data available on request.
 
 ## Contents
 
-- `data/raw/` source files as downloaded (each file's header gives its source and date)
-- `data/derived/` analysis outputs used by the web pages
-- `data/csv/` the data as CSV tables, see `data/csv/README.md`
 - `code/` analysis scripts and the site builder
 - `index.html`, `india.html`, `us.html`, `global.html`, `quantum.html`, `methods.html` and `assets/` the website
 
 ## Running the code
+
+The scripts need the data files in `data/`, which are available on request.
 
 ```
 pip install -r requirements.txt
@@ -25,4 +26,4 @@ GCAT (J. McDowell), Google Trends, Wikimedia page views, Yahoo Finance, Digital 
 
 ## Citation
 
-Sathiaseelan, A. (2026). *Space Demand Signals: Space Signals Index for India and the United States* [Dashboard and dataset]. Space Economy Initiative, Cambridge Judge Business School, University of Cambridge. https://sarjuna.github.io/space-demand-signals/
+Sathiaseelan, A. (2026). *Space Demand Signals: Space Signals Index for India and the United States* [Dashboard and dataset]. Space Economy Initiative, Cambridge Judge Business School, University of Cambridge. https://www.sarjuna.org/space-demand-signals/
