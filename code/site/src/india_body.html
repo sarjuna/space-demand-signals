@@ -1,0 +1,69 @@
+<div class="wrap">
+<header class="top">
+<div class="eyebrow">Space Economy Initiative · Centre for India and Global Business · Working dashboard · India</div>
+<h1>India Space Demand Signals</h1>
+<p class="lede">Does public, investor and parliamentary attention to India's space sector track launches, satellites and private capital?</p>
+<div class="meta">
+<span>Data as of <b>5 Nov 2026</b></span>
+<span>Window <b>Jan 2016 – Oct 2026</b> (monthly)</span>
+<span>Discourse: <b>Google Trends (IN) · Wikipedia · Lok Sabha · NSE equities · GDELT</b></span>
+<span>Capacity: <b>GCAT launch &amp; satellite catalogue · IN-SPACe · Tracxn (as reported)</b></span>
+</div>
+</header>
+<section class="rq" id="rq1">
+<div class="rq-head"><div class="rq-num">RQ1</div><h2>Does public attention track launch cadence?</h2>
+<p>Public Attention Index (PAI): mean z-score of log Google Trends (India) for ISRO, Chandrayaan and Gaganyaan, and English Wikipedia views of ISRO, PSLV and Department of Space per million total views.</p></div>
+<div class="panel">
+<div class="controls"><div aria-label="Index view" class="seg" role="group">
+<button aria-pressed="true" id="v-idx">Indices</button><button aria-pressed="false" id="v-pai">PAI components</button><button aria-pressed="false" id="v-nai">NAI components</button></div></div>
+<div class="legend" id="lg1"></div>
+<div class="chartbox tall"><canvas aria-label="Monthly attention indices with launch markers" id="c-index"></canvas></div>
+</div>
+<div class="panel"><h3>Launch cadence vs annual attention</h3><div class="sub">Orbital attempts from Indian soil per year (bars) and mean PAI (dots).</div>
+<div class="chartbox short"><canvas id="c-launch-yr"></canvas></div>
+<div class="chartbox short"><canvas id="c-pai-yr"></canvas></div></div>
+</section>
+<section class="rq" id="rq2">
+<div class="rq-head"><div class="rq-num">RQ2</div><h2>Do investors react to space events, and does attention lead prices?</h2>
+<p>Investor proxy: equal weight basket of seven NSE listed aerospace and defence suppliers (MTAR, Paras, Astra Microwave, Centum, Data Patterns, Apollo Micro, Azad Engineering), measured as return in excess of the Nifty 50.</p></div>
+<div class="grid2">
+<div class="panel"><h3>Abnormal return around the Chandrayaan-3 landing</h3><div class="sub">Basket minus Nifty (market adjusted, for illustration; the table uses the market model), daily, cumulative from day −10.</div>
+<div class="chartbox"><canvas id="c-c3"></canvas></div></div>
+<div class="panel"><h3>Lead–lag: NewSpace attention vs basket</h3><div class="sub">Correlation of monthly ΔNAI at t with excess return at t+k.</div>
+<div class="chartbox"><canvas id="c-xc"></canvas></div></div>
+</div>
+<div class="tablewrap"><table id="t-events"><thead><tr><th>Event</th><th>Date (t0)</th><th class="num">CAR [0,+1]</th><th class="num">t</th><th class="num">CAR [0,+5]</th><th class="num">t</th><th class="num">Pre [−5,−1]</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section class="rq" id="rq3">
+<div class="rq-head"><div class="rq-num">RQ3</div><h2>Did policy discourse shift with the 2020 reforms?</h2>
+<p>All 602 Lok Sabha questions answered by the Department of Space, 2014–2026, classified by title into topics.</p></div>
+<div class="grid2">
+<div class="panel"><h3>NewSpace share of space questions</h3><div class="sub">Per year, % of Department of Space questions.</div>
+<div class="chartbox"><canvas id="c-ns"></canvas></div></div>
+<div class="panel"><h3>Space questions per 1,000 Lok Sabha questions</h3><div class="sub">Volume of parliamentary attention, normalised for session length.</div>
+<div class="chartbox"><canvas id="c-vol"></canvas></div></div>
+</div>
+<div class="panel"><h3>Topic mix by period</h3><div class="sub">Share of questions in each topic.</div><div class="legend" id="lg-topic"></div>
+<div class="chartbox short"><canvas id="c-topic"></canvas></div></div>
+</section>
+<section class="rq" id="rq4">
+<div class="rq-head"><div class="rq-num">RQ4</div><h2>Can the hard indicators carry a correlation test?</h2>
+<p>The capacity side of the test.</p></div>
+<div class="grid2">
+<div class="panel"><h3>Reported annual spacetech funding, by publication date</h3><div class="sub">USD million.</div><div class="legend" id="lg-fund"></div>
+<div class="chartbox"><canvas id="c-fund"></canvas></div></div>
+<div class="panel"><h3>Indian commercial satellites reaching orbit</h3><div class="sub">Payloads owned by Indian companies (GCAT satellite catalogue).</div>
+<div class="chartbox"><canvas id="c-comm"></canvas></div></div>
+</div>
+<div class="panel"><h3>Regulatory pipeline (IN-SPACe)</h3><div class="sub">Only cumulative figures given in Parliament replies are public; no dated series exists.</div>
+<div class="tablewrap"><table id="t-reg"><thead><tr><th>As of</th><th>Measure</th><th class="num">Value</th></tr></thead><tbody></tbody></table></div></div>
+</section>
+<section class="rq" id="live">
+<div class="rq-head"><div class="rq-num">LIVE</div><h2>News tone, last three months</h2>
+<p>GDELT average document tone of global online news mentioning ISRO (positive = favourable language).</p></div>
+<div class="panel"><div class="chartbox short"><canvas id="c-tone"></canvas></div></div>
+</section>
+<section class="rq"><div class="rq-head"><div class="rq-num">SRC</div><h2>Sources</h2><p>Data: <a href="https://github.com/sarjuna/space-demand-signals/tree/main/data/csv/india">data/csv/india</a> · Code: <a href="https://github.com/sarjuna/space-demand-signals/tree/main/code/india">code/india</a></p></div>
+<ol class="sources" id="src"></ol></section>
+<footer>Arjuna Sathiaseelan · Space Economy Initiative, Cambridge Judge Business School</footer>
+</div>

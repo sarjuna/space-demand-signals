@@ -1,0 +1,57 @@
+<div class="wrap">
+<header class="top">
+<div class="eyebrow">Space Economy Initiative · Centre for India and Global Business · Cambridge Judge Business School</div>
+<h1>Space Demand Signals</h1>
+<p class="lede">The Space Signals Index compares public attention to space with what is actually being built in India and the United States, using public data.</p>
+<div class="meta" id="meta"></div>
+</header>
+<section class="rq" id="index">
+<div class="rq-head"><div class="rq-num">INDEX</div><h2>Attention against buildout since 2016</h2>
+<p>Orange shading marks periods when attention ran ahead of what was being built; blue shading marks buildout the public was not noticing.</p>
+</div>
+<div class="panel">
+<div class="controls"><div aria-label="Country" class="seg" id="idx-seg" role="group"><button aria-pressed="true" data-c="india" type="button">India</button><button aria-pressed="false" data-c="us" type="button">United States</button></div></div>
+<div class="legend"><span><i class="sw" style="background:var(--s2)"></i>Attention: searches and Wikipedia reading (US: plus Hacker News stories)</span><span><i class="sw" style="background:var(--s1)"></i>Buildout: launches and commercial satellites</span><span><i class="sw" style="background:var(--muted);height:1px"></i>Key events</span></div>
+<div class="chartbox tall"><canvas aria-label="Attention and build-out sub-indices, monthly, 2016 to 2026" id="c-idx" role="img"></canvas></div>
+</div>
+</section>
+<section class="rq" id="lead">
+<div class="rq-head"><div class="rq-num">LEAD</div><h2>Who leads whom? Time series tests</h2>
+<p>A vector autoregression (VAR) models two monthly series together, so each can be forecast from the recent past of both.</p></div>
+<div class="tablewrap"><table class="cmp"><thead><tr><th>Pair</th><th>Does attention lead?</th><th>Does it lead attention?</th></tr></thead><tbody id="var-body"></tbody></table></div>
+<div class="panel">
+<h3>What happens after a jump</h3>
+<div class="sub" id="irf-sub"></div>
+<div class="controls"><div aria-label="Pair" class="seg" id="irf-seg" role="group"></div><div aria-label="Direction" class="seg" id="irf-dir" role="group"><button aria-pressed="true" data-d="b_to_a" type="button">… leads attention?</button><button aria-pressed="false" data-d="a_to_b" type="button">Attention leads …?</button></div></div>
+<div class="legend"><span><i class="sw" style="background:var(--s7)"></i>Cumulative response</span><span><i class="sw" style="background:var(--s7);opacity:.25;height:9px"></i>95% band</span></div>
+<div class="chartbox short"><canvas aria-label="Cumulative impulse response with 95% band" id="c-irf" role="img"></canvas></div>
+</div>
+</section>
+<section class="rq" id="scale">
+<div class="rq-head"><div class="rq-num">SCALE</div><h2>Two very different buildouts</h2>
+<p>Orbital launch attempts per year from the GCAT catalogue.</p></div>
+<div class="grid2">
+<div class="panel"><h3>India</h3><div class="sub">Orbital launch attempts from Indian sites or by Indian operators.</div><div class="chartbox"><canvas id="c-in"></canvas></div></div>
+<div class="panel"><h3>United States</h3><div class="sub">Orbital launch attempts by US registered providers (Rocket Lab's New Zealand launches excluded).</div><div class="chartbox"><canvas id="c-us"></canvas></div></div>
+</div>
+</section>
+<section class="rq" id="cite">
+<div class="rq-head"><div class="rq-num">CITE</div><h2>Cite, download and reproduce</h2>
+<p>The index, its components and every series behind the dashboards are free to reuse with attribution.</p></div>
+<div class="grid2">
+<div class="panel"><h3>Suggested citation</h3><div class="sub">Copy as text or BibTeX.</div>
+<p class="cite" id="cite-text"></p>
+<details><summary>BibTeX</summary><pre class="bib" id="cite-bib"></pre></details>
+</div>
+<div class="panel"><h3>Data and methods</h3><div class="sub">CSV, one row per month or quarter.</div>
+<ul class="dl">
+<li><a href="data/csv/shared/space_signals_index_india_quarterly.csv">India index, quarterly</a> · <a href="data/csv/shared/space_signals_index_india_monthly.csv">monthly</a></li>
+<li><a href="data/csv/shared/space_signals_index_us_quarterly.csv">US index, quarterly</a> · <a href="data/csv/shared/space_signals_index_us_monthly.csv">monthly</a></li>
+
+<li><a href="methods.html">All sources and CSV files</a></li>
+</ul>
+</div>
+</div>
+</section>
+<footer id="foot"></footer>
+</div>

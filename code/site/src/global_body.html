@@ -1,0 +1,47 @@
+<div class="wrap">
+<header class="top">
+<div class="eyebrow">Space Economy Initiative · Centre for India and Global Business · Working dashboard · Global</div>
+<h1>Global LEO filings</h1>
+<p class="lede">Active ITU filings for satellite systems with at least one orbit in low Earth orbit, by filing country.</p>
+<div class="meta">
+<span>Data: <b>ITU Space Networks System</b>, up to <b>BR IFIC No 3086 (8 Dec 2026)</b></span>
+<span>Pulled <b>9 Dec 2026</b></span>
+<span>Scope: <b>active non-geostationary filings with at least one LEO orbit</b></span>
+</div>
+</header>
+<section class="rq" id="map">
+<div class="rq-head"><div class="rq-num">MAP</div><h2>Who is filing for low Earth orbit?</h2>
+<p>Each country is shaded by its number of active LEO filings at the ITU (log scale), with a circle sized by the same number.</p></div>
+<div class="panel">
+<div class="controls"><div aria-label="Map measure" class="seg" role="group">
+<button aria-pressed="true" id="m-f">Filings</button><button aria-pressed="false" id="m-n">Networks</button><button aria-pressed="false" id="m-s">Satellites in filings</button></div></div>
+<div id="mapbox" style="position:relative;width:100%"><svg aria-label="World map of ITU LEO satellite filings by country" id="worldmap" role="img" style="width:100%;height:auto;display:block"></svg>
+<div id="tip" style="position:absolute;pointer-events:none;display:none;background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:8px 10px;font-size:12.5px;box-shadow:0 2px 8px rgba(0,0,0,.12);max-width:260px"></div></div>
+<div id="maplegend" style="margin-top:8px"></div>
+</div>
+</section>
+<section class="rq" id="rank">
+<div class="rq-head"><div class="rq-num">RANK</div><h2>The leading filers and the stage they have reached</h2>
+<p>Filings by stage: advance publication (API), coordination request or notification.</p></div>
+<div class="panel"><h3>Top 20 countries by active LEO filings</h3><div class="sub">Filings by notice type.</div><div class="legend" id="lg-rank"></div>
+<div class="chartbox tall"><canvas id="c-rank"></canvas></div></div>
+</section>
+<section class="rq" id="time">
+<div class="rq-head"><div class="rq-num">TIME</div><h2>When were the filings received?</h2>
+<p>Active LEO filings by the year the ITU received the notice.</p></div>
+<div class="panel"><h3>Active LEO filings by year of receipt</h3><div class="sub">Stacked by notice type.</div><div class="legend" id="lg-yr"></div>
+<div class="chartbox"><canvas id="c-yr"></canvas></div></div>
+</section>
+<section class="rq" id="paper">
+<div class="rq-head"><div class="rq-num">SCALE</div><h2>Millions of satellites on paper</h2>
+<p>The largest single filings, by the number of satellites they describe.</p></div>
+<div class="panel"><h3>The 20 largest LEO filings</h3><div id="t-top"></div></div>
+</section>
+<section class="rq" id="all">
+<div class="rq-head"><div class="rq-num">ALL</div><h2>Every filing country</h2><p>All 94 administrations with at least one active LEO filing.</p></div>
+<div class="tablewrap" style="max-height:520px;overflow:auto"><table id="t-all"><thead><tr><th>#</th><th>Country</th><th class="num">Filings</th><th class="num">API</th><th class="num">Coordination</th><th class="num">Notification</th><th class="num">Networks</th><th class="num">Satellites in filings</th><th class="num">Repeats counted once</th><th class="num">Received 2023–26</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section class="rq"><div class="rq-head"><div class="rq-num">SRC</div><h2>Sources</h2><p>Data: <a href="https://github.com/sarjuna/space-demand-signals/tree/main/data/csv/global">data/csv/global</a> · Code: <a href="https://github.com/sarjuna/space-demand-signals/tree/main/code/global">code/global</a></p></div>
+<ol class="sources" id="src"></ol></section>
+<footer>Arjuna Sathiaseelan · Space Economy Initiative, Cambridge Judge Business School</footer>
+</div>
